@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/urls';
+import { profile } from '../site.config';
+---
+
+<BaseLayout title={`Page not found — ${profile.name}`} description="This page could not be found." noindex>
+  <section class="page-heading not-found">
+    <p class="eyebrow">Error 404</p>
+    <h1>Nothing here<span class="accent">.</span></h1>
+    <p class="page-intro">This page may have moved, or the address might be incorrect.</p>
+    <a class="back-link" href={withBase()}><span aria-hidden="true">←</span> Back to home</a>
+  </section>
+</BaseLayout>

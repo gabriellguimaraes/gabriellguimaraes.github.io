@@ -1,0 +1,23 @@
+{
+  "name": "gabriel-personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.22.2 <25" },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/site.test.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.10",
+    "@astrojs/rss": "4.0.19"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3",
+    "cheerio": "1.2.0"
+  }
+}

@@ -1,0 +1,135 @@
+# Gabriel's personal website
+
+A minimal Astro blog and portfolio. Initial public content is **Gabriel — Physicist**;
+projects, contact links, and published posts start empty.
+
+Target address: **https://gabriellguimaraes.github.io/gabrjel.github.io/**
+
+## Local setup
+
+Install the Node.js version in `.nvmrc` (Node 24). If you use nvm:
+
+```sh
+nvm install
+nvm use
+npm ci
+npm run dev
+```
+
+Open the URL printed by Astro, normally
+`http://localhost:4321/gabrjel.github.io/`.
+For WSL, install Node inside WSL instead of mixing Windows npm with Linux Node.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start development with live reload |
+| `npm run check` | Check TypeScript and Astro templates |
+| `npm run build` | Build the static website into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm test` | Build isolated fixtures and verify publishing and local links |
+
+## Edit your profile and projects
+
+Edit `src/site.config.ts` to change your name, role, page description, optional bio,
+public contact links, and projects. Empty bio and contact fields stay hidden.
+
+For example, add a real project to the `projects` array:
+
+```ts
+export const projects: Project[] = [
+  {
+    title: 'Your project title',
+    description: 'A short description of your work.',
+    url: 'https://example.com/your-project',
+  },
+];
+```
+
+Contact links go in `profile.links` as `{ label: 'Email', url: 'mailto:you@example.com' }`
+or `{ label: 'GitHub', url: 'https://github.com/your-username' }`.
+Use your actual addresses; these examples are not published by default.
+Local project or profile links are relative to the website root, such as `blog/my-post/`.
+
+## Write a post
+
+Create a Markdown file such as `src/content/blog/my-post.md`:
+
+```md
+---
+title: 'My post title'
+description: 'A short summary for the index, search engines, and RSS.'
+pubDate: 2026-11-10
+draft: true
+---
+
+Write your post here in **Markdown**.
+```
+
+- Use a descriptive, lowercase, hyphenated filename. It becomes the post URL:
+  `/gabrjel.github.io/blog/my-post/`.
+- Set `draft: false` (or omit `draft`) when ready to publish. Drafts are excluded
+  from **all routes, listings, and RSS**, including local development.
+- Preview a draft by setting it to `false` locally; restore `true` before committing
+  if it is not ready. GitHub can still expose draft source in a public repository.
+- Dates use `YYYY-MM-DD` and display in UTC, avoiding off-by-one-day timezone shifts.
+  Published posts are ordered newest first. A future date does not schedule publication.
+- Use `##` for article sections; the post title already supplies the page's `h1`.
+- The provided `example-draft.md` is only a template; replace or delete it freely.
+- Missing or invalid required fields cause a check/build failure rather than silently
+  publishing incomplete metadata.
+
+For post images, put assets in `src/assets/` and reference them with a relative
+Markdown path, such as `![Description](../../assets/figure.png)`.
+Links between posts can be relative (`../another-post/`). Absolute internal URLs
+must include `/gabrjel.github.io/`. Template links use `src/lib/urls.ts` to add this
+prefix consistently. The RSS feed is available at `/gabrjel.github.io/rss.xml`.
+
+## Publish on GitHub Pages
+
+1. Commit and push the source, **including `package-lock.json`**, to `main`.
+2. In this repository's **Settings → Pages → Build and deployment**, choose
+   **GitHub Actions** as the source.
+3. Open **Actions → Check and deploy website**. The first push runs it automatically;
+   if Pages was enabled afterward, use **Run workflow** to run it again.
+4. After the deployment succeeds, open the URL shown by the `github-pages` environment.
+
+The workflow installs locked dependencies, checks the site, builds it, tests
+isolated empty/published/draft fixtures, and uploads only `dist/`. Pull requests run
+the same checks without deploying. Subsequent pushes to `main` publish automatically.
+No personal token is required by the workflow. Repository access to GitHub Pages
+depends on the repository's visibility and account settings.
+
+`astro.config.mjs` deliberately uses:
+
+```js
+site: 'https://gabriellguimaraes.github.io',
+base: '/gabrjel.github.io',
+```
+
+The repository name differs from the owner's special `<username>.github.io`
+repository name, so this is a **project site** with a URL prefix.
+See [Astro's GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/).
+If the repository name or domain changes, update both values and the expected URL
+in the integration tests. GitHub Pages serves the generated `404.html` for missing pages.
+
+## Verification
+
+```sh
+npm run check
+npm run build
+npm test
+npm run preview
+```
+
+Tests use disposable copies under `.cache/`, leaving your real content and `dist/`
+untouched. They verify empty collections, newest-first sorting, the three-post
+homepage limit, draft exclusion (including direct routes), nested post URLs,
+Markdown rendering, canonical URLs, RSS, and internal links/assets/anchors.
+
+For visual checks, inspect the homepage, blog index, a published post, and
+`/gabrjel.github.io/404.html` at mobile and desktop widths. Tab through the skip
+link and navigation; check visible focus and horizontal overflow. Drafts remain
+unpublished, so use a temporary local published post to inspect article styling.
+
+The site uses system fonts, no client-side JavaScript, and no analytics or external
+services. Colors and layout are in `src/styles/global.css`.

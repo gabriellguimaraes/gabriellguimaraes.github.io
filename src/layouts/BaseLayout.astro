@@ -1,0 +1,66 @@
+---
+import { profile } from '../site.config';
+import { linkUrl, withBase } from '../lib/urls';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  article?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title = `${profile.name} — ${profile.role}`,
+  description = profile.description,
+  article = false,
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const isBlog = Astro.url.pathname.startsWith(withBase('blog/'));
+const isHome = Astro.url.pathname.replace(/\/$/, '') === withBase().replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9f6" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name}'s blog`} href={withBase('rss.xml')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href={withBase()} aria-label={`${profile.name}, home`}>
+          <span class="brand-dot" aria-hidden="true"></span>{profile.name}<span class="wordmark-period" aria-hidden="true">.</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href={withBase()} aria-current={isHome ? 'page' : undefined}>Home</a>
+          <a href={withBase('#projects')}>Projects</a>
+          <a href={withBase('blog/')} aria-current={isBlog ? 'page' : undefined}>Blog</a>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1"><slot /></main>
+      <footer class="site-footer">
+        <p>{profile.name}<span aria-hidden="true"> / </span>{profile.role}</p>
+        <div class="footer-links">
+          {profile.links.map((link) => <a href={linkUrl(link.url)}>{link.label}</a>)}
+          <a href={withBase('rss.xml')}>RSS <span aria-hidden="true">↗</span></a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

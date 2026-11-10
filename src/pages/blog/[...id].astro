@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPosts } from '../../lib/posts';
+import { withBase } from '../../lib/urls';
+import { profile } from '../../site.config';
+
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map((post) => ({
+    params: { id: post.id }, props: { post },
+  }));
+}
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} — ${profile.name}`} description={post.data.description} article>
+  <article class="blog-post">
+    <header class="page-heading post-heading">
+      <a class="back-link" href={withBase('blog/')}><span aria-hidden="true">←</span> All posts</a>
+      <p class="eyebrow"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></p>
+      <h1>{post.data.title}</h1>
+      <p class="page-intro">{post.data.description}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    <a class="back-link post-back-link" href={withBase('blog/')}><span aria-hidden="true">←</span> Back to all posts</a>
+  </article>
+</BaseLayout>
