@@ -18,4 +18,10 @@ export const profile = {
   links: [] as ContactLink[],
 };
 
-export const projects: Project[] = [];
+export const projects: Project[] = [
+  {
+    title: 'Pixelator',
+    description: 'Turn images and short videos into pixel art. Tune the pixels, palette, grain, and dithering right in your browser.',
+    url: 'projects/pixelator/',
+  },
+];

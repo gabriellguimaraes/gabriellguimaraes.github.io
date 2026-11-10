@@ -1,7 +1,7 @@
 # Gabriel's personal website
 
-A minimal Astro blog and portfolio. Initial public content is **Gabriel — Physicist**;
-projects, contact links, and published posts start empty.
+A minimal Astro blog and portfolio for **Gabriel — Physicist**, featuring Pixelator,
+a browser-based image and video editor. Contact links and published posts start empty.
 
 Target address: **https://gabriellguimaraes.github.io/gabrjel.github.io/**
 
@@ -27,6 +27,7 @@ For WSL, install Node inside WSL instead of mixing Windows npm with Linux Node.
 | `npm run build` | Build the static website into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm test` | Build isolated fixtures and verify publishing and local links |
+| `npm run test:browser` | Test Pixelator in Chromium against the production build |
 
 ## Edit your profile and projects
 
@@ -131,5 +132,51 @@ For visual checks, inspect the homepage, blog index, a published post, and
 link and navigation; check visible focus and horizontal overflow. Drafts remain
 unpublished, so use a temporary local published post to inspect article styling.
 
-The site uses system fonts, no client-side JavaScript, and no analytics or external
-services. Colors and layout are in `src/styles/global.css`.
+The site uses system fonts and no analytics or external services. Pixelator loads
+client-side JavaScript only on its project page; the other pages remain static.
+Site colors and layout are in `src/styles/global.css`.
+
+## Pixelator
+
+Open `/gabrjel.github.io/projects/pixelator/` (or choose Pixelator on the homepage).
+Drop one image or short video into the editor, or use **Choose file**. Adjust pixel
+size, palette size, grain, and dithering; compare with **Show original**, then download.
+All files and processing stay in the browser. Nothing is uploaded or stored by the site.
+
+- Images: PNG, JPEG, and WebP input; PNG output with transparency, capped at a
+  4096-pixel longest edge. Output dimensions appear beneath the preview.
+- Videos: MP4 and WebM input when the browser can decode them, up to 60 seconds.
+  Output fits 1280 × 720 (landscape) or 720 × 1280 (portrait), without upscaling.
+  The five-frame source palette stays fixed across the clip.
+- Video output uses the browser's supported recorder: WebM first, otherwise MP4.
+  The download button shows the actual format. Audio is retained unless **Mute**
+  is selected. A PNG frame download is also available.
+- Export starts at the beginning and runs approximately in real time. Keep the
+  tab visible. **Cancel**, hidden tabs, and recording failures restore the editor
+  without discarding its file or controls. Recording is best-effort in real time;
+  busy devices may drop video frames.
+- Browsers without video recording can still preview and download PNG frames.
+  Unsupported codecs and unreadable files produce a message and keep the previous file.
+
+The page is `src/pages/projects/pixelator.astro`; media loading, rendering, editor
+state, and export code live in `src/lib/pixelator/`. Scoped tool styles are in
+`src/styles/pixelator.css`. No server, camera, microphone, or account is required.
+
+### Browser verification
+
+After `npm ci`, install the test browser once:
+
+```sh
+npx playwright install --with-deps chromium
+npm run build
+npm run test:browser
+```
+
+Browser tests synthesize an image and a short video with audio, then check file
+selection, dropping, effects, transparency, original comparison, reset, keyboard
+controls, PNG/video downloads, audible exported audio, mute, cancellation,
+hidden-tab cancellation, duration limits, and recording-unavailable fallback.
+They also run accessibility checks and capture desktop/mobile screenshots under
+`.cache/pixelator-browser/`. They start and stop their own local server and do not
+require third-party sample media. `npm test` includes the pure processing tests
+alongside the existing site publishing tests.
