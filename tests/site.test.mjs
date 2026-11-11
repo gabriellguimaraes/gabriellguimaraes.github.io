@@ -6,11 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import test from 'node:test';
 import { load } from 'cheerio';
+import config from '../astro.config.mjs';
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
-const origin = 'https://gabriellguimaraes.github.io';
-const base = '/gabrjel.github.io/';
+const origin = new URL(config.site).origin;
+const base = `${(config.base ?? '/').replace(/\/+$/, '')}/`;
 
 async function build(directory) {
   try {
@@ -43,12 +44,15 @@ async function checkLocalLinks(dist) {
     const $ = load(await readFile(filename, 'utf8'));
     const relative = path.relative(dist, filename).split(path.sep).join('/').replace(/index\.html$/, '');
     const page = new URL(base + relative, origin);
-    assert.equal($('html').attr('lang'), 'en');
-    assert.equal($('h1').length, 1);
-    assert.ok($('meta[name="description"]').attr('content'));
+    const redirect = $('meta[http-equiv="refresh"]').length > 0;
+    if (!redirect) {
+      assert.equal($('html').attr('lang'), 'en');
+      assert.equal($('h1').length, 1);
+      assert.ok($('meta[name="description"]').attr('content'));
+    }
     assert.ok($('link[rel="canonical"]').attr('href').startsWith(origin + base));
 
-    for (const node of $('a[href], link[rel="stylesheet"], link[rel="icon"], link[rel="alternate"], img[src]')) {
+    for (const node of $('a[href], link[rel="stylesheet"], link[rel="icon"], link[rel="alternate"], img[src], script[src]')) {
       const href = $(node).attr('href') ?? $(node).attr('src');
       const url = new URL(href, page);
       if (url.origin !== origin) continue;

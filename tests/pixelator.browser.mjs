@@ -7,11 +7,12 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
+import config from '../astro.config.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
 const artifacts = path.join(root, '.cache/pixelator-browser');
-const base = '/gabrjel.github.io/';
+const base = `${(config.base ?? '/').replace(/\/+$/, '')}/`;
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.xml': 'application/xml' };
 
 async function serverForBuild() {
@@ -72,6 +73,13 @@ test('Pixelator browser flows', { timeout: 180000 }, async (t) => {
     assert.equal(await page.getByRole('link', { name: /Pixelator/ }).getAttribute('href'), base + 'projects/pixelator/');
     await page.getByRole('link', { name: /Pixelator/ }).click();
     assert.equal(page.url(), url);
+    if (base === '/') {
+      for (const suffix of ['', 'blog/', 'projects/pixelator/']) {
+        await page.goto(origin + '/gabrjel.github.io/' + suffix);
+        await page.waitForURL(origin + '/' + suffix);
+      }
+    }
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--blue').trim()), '#244ad5');
     await page.locator('[data-drop-zone]').waitFor({ state: 'visible' });
     assert.equal(await page.getByRole('button', { name: /Choose file/ }).count(), 1);
     for (const width of [1440, 390, 320]) {

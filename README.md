@@ -3,7 +3,7 @@
 A minimal Astro blog and portfolio for **Gabriel — Physicist**, featuring Pixelator,
 a browser-based image and video editor. Contact links and published posts start empty.
 
-Target address: **https://gabriellguimaraes.github.io/gabrjel.github.io/**
+Target address: **https://gabriellguimaraes.github.io/**
 
 ## Local setup
 
@@ -17,7 +17,7 @@ npm run dev
 ```
 
 Open the URL printed by Astro, normally
-`http://localhost:4321/gabrjel.github.io/`.
+`http://localhost:4321/`.
 For WSL, install Node inside WSL instead of mixing Windows npm with Linux Node.
 
 | Command | Purpose |
@@ -67,7 +67,7 @@ Write your post here in **Markdown**.
 ```
 
 - Use a descriptive, lowercase, hyphenated filename. It becomes the post URL:
-  `/gabrjel.github.io/blog/my-post/`.
+  `/blog/my-post/`.
 - Set `draft: false` (or omit `draft`) when ready to publish. Drafts are excluded
   from **all routes, listings, and RSS**, including local development.
 - Preview a draft by setting it to `false` locally; restore `true` before committing
@@ -82,8 +82,8 @@ Write your post here in **Markdown**.
 For post images, put assets in `src/assets/` and reference them with a relative
 Markdown path, such as `![Description](../../assets/figure.png)`.
 Links between posts can be relative (`../another-post/`). Absolute internal URLs
-must include `/gabrjel.github.io/`. Template links use `src/lib/urls.ts` to add this
-prefix consistently. The RSS feed is available at `/gabrjel.github.io/rss.xml`.
+start at `/`, such as `/blog/my-post/`. Template links use `src/lib/urls.ts` to
+respect the configured deployment path. The RSS feed is available at `/rss.xml`.
 
 ## Publish on GitHub Pages
 
@@ -100,18 +100,23 @@ the same checks without deploying. Subsequent pushes to `main` publish automatic
 No personal token is required by the workflow. Repository access to GitHub Pages
 depends on the repository's visibility and account settings.
 
-`astro.config.mjs` deliberately uses:
+For the current `gabriellguimaraes.github.io` repository, `astro.config.mjs` resolves to:
 
 ```js
 site: 'https://gabriellguimaraes.github.io',
-base: '/gabrjel.github.io',
+base: '/',
 ```
 
-The repository name differs from the owner's special `<username>.github.io`
-repository name, so this is a **project site** with a URL prefix.
+This repository matches the owner's `<username>.github.io` name, so the website
+publishes at the domain root. The old homepage, blog index, and Pixelator addresses
+under `/gabrjel.github.io/` redirect to their new locations.
+During deployment, the configuration reads GitHub's `GITHUB_REPOSITORY` variable
+to select the correct domain and path automatically. Other repository names use
+`/<repository>/`; local development defaults to the current personal-site address.
 See [Astro's GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/).
-If the repository name or domain changes, update both values and the expected URL
-in the integration tests. GitHub Pages serves the generated `404.html` for missing pages.
+The integration and browser tests read the same configuration, and deployment
+tests cover both root and project-site naming. A future custom domain would need
+an explicit `site`/`base` override. GitHub Pages serves `404.html` for missing pages.
 
 ## Verification
 
@@ -128,7 +133,7 @@ homepage limit, draft exclusion (including direct routes), nested post URLs,
 Markdown rendering, canonical URLs, RSS, and internal links/assets/anchors.
 
 For visual checks, inspect the homepage, blog index, a published post, and
-`/gabrjel.github.io/404.html` at mobile and desktop widths. Tab through the skip
+`/404.html` at mobile and desktop widths. Tab through the skip
 link and navigation; check visible focus and horizontal overflow. Drafts remain
 unpublished, so use a temporary local published post to inspect article styling.
 
@@ -138,7 +143,7 @@ Site colors and layout are in `src/styles/global.css`.
 
 ## Pixelator
 
-Open `/gabrjel.github.io/projects/pixelator/` (or choose Pixelator on the homepage).
+Open `/projects/pixelator/` (or choose Pixelator on the homepage).
 Drop one image or short video into the editor, or use **Choose file**. Adjust pixel
 size, palette size, grain, and dithering; compare with **Show original**, then download.
 All files and processing stay in the browser. Nothing is uploaded or stored by the site.

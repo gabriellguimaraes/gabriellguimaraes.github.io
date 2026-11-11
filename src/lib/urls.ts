@@ -1,4 +1,4 @@
-// All local URLs go through this helper so GitHub project-site paths work.
+// All local URLs go through this helper so root and project-site paths work.
 export function withBase(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return `${base}/${path.replace(/^\/+/, '')}`;
