@@ -56,6 +56,7 @@ const thread = new URL(withBase('guestbook/'), Astro.site).href;
   .guestbook { padding-bottom: 4rem; max-width: 720px; }
   .guestbook-note { margin-bottom: 2rem; color: var(--muted); font-size: 0.875rem; }
   :global(#HCB_comment_box) { overflow-wrap: anywhere; font-family: inherit; }
+  :global(#HCB_comment_box .home-desc) { display: none !important; }
   .guestbook :global(#HCB_comment_box textarea), .guestbook :global(#HCB_comment_box input), .guestbook :global(#HCB_comment_box label) { max-width: 100%; font: inherit; box-sizing: border-box; }
   :global(#HCB_comment_box textarea) { width: 100%; min-height: 140px; }
   :global(#HCB_comment_box input[type="submit"]), :global(#HCB_comment_box button) { min-height: 44px; }
