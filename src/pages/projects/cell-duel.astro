@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/urls';
+import '../../styles/cell-duel.css';
+---
+<BaseLayout title="Cell Duel — Gabriel" description="Place twelve cells. Set life in motion. Outgrow a rival population in this single-player cellular automaton game.">
+  <header class="page-heading duel-heading">
+    <a class="back-link" href={withBase('#projects')}>Projects</a>
+    <h1>Cell Duel<span class="accent">.</span></h1>
+    <p class="page-intro">Twelve cells. Forty generations. One small experiment in survival.</p>
+  </header>
+  <noscript><p class="empty-state">Enable JavaScript to play Cell Duel. The game runs entirely in your browser.</p></noscript>
+  <div class="duel" data-duel hidden>
+    <div class="duel-workspace">
+      <section aria-label="Playing board">
+        <div class="duel-board-heading">
+          <p data-phase>Place your cells</p>
+          <div class="duel-legend"><span><i class="blue-mark" aria-hidden="true"></i>You</span><span><i class="red-mark" aria-hidden="true"></i>Red</span></div>
+        </div>
+        <div class="duel-grid" role="grid" aria-label="Cell Duel board, 12 rows by 12 columns" aria-describedby="duel-grid-help" data-grid></div>
+        <p id="duel-grid-help" class="duel-help">Tap an empty square to place a blue cell; tap blue again to remove it. With a keyboard, use arrow keys to move and Enter or Space to place.</p>
+        <p class="duel-result" data-result hidden></p>
+      </section>
+      <aside class="duel-panel" aria-label="Round controls">
+        <dl class="duel-stats">
+          <div><dt>Left to place</dt><dd data-remaining>12</dd></div>
+          <div><dt>Generation</dt><dd data-generation>0 / 40</dd></div>
+          <div><dt>Blue population</dt><dd data-blue>0</dd></div>
+          <div><dt>Red population</dt><dd data-red>12</dd></div>
+        </dl>
+        <button class="duel-button primary" data-start disabled>Start</button>
+        <div class="duel-actions"><button class="duel-button" data-pause disabled>Pause</button><button class="duel-button" data-step disabled>Step</button></div>
+        <label class="duel-speed">Speed<select data-speed><option value="1">1× · 2 generations / second</option><option value="2">2× · 4 generations / second</option><option value="4">4× · 8 generations / second</option></select></label>
+        <button class="duel-button" data-clear disabled>Clear placement</button>
+        <button class="duel-button" data-retry disabled>Retry</button>
+        <button class="duel-button" data-new>New formation</button>
+        <p class="duel-help">Retry restores your starting placement against the same opponent. New formation clears your cells and creates a new opponent.</p>
+      </aside>
+    </div>
+    <p class="duel-status" role="status" aria-live="polite" aria-atomic="true" data-status></p>
+  </div>
+  <section class="duel-rules" aria-labelledby="duel-rules-title">
+    <h2 id="duel-rules-title">A few simple rules</h2>
+    <ol>
+      <li>Place all 12 blue cells anywhere empty around the 12 red cells, then press Start.</li>
+      <li>Each cell counts its eight neighbors, of either color. A living cell survives with two or three neighbors; otherwise, it dies.</li>
+      <li>An empty square with exactly three neighbors becomes alive. Two or more blue parents make it blue; otherwise, it becomes red. Surviving cells keep their color.</li>
+      <li>Every square updates at the same time. The board’s edges do not wrap.</li>
+      <li>After 40 generations, the larger population wins. Equal populations—or both becoming extinct—mean a draw.</li>
+    </ol>
+    <p>There are no moves once life starts, but you can pause and inspect each generation. Random formations vary in difficulty; try a different placement or a new opponent.</p>
+  </section>
+</BaseLayout>
+<script>
+  import { initDuel } from '../../lib/cell-duel/editor';
+  const root = document.querySelector<HTMLElement>('[data-duel]');
+  if (root) initDuel(root);
+</script>
