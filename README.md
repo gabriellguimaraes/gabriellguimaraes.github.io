@@ -209,3 +209,30 @@ In your HTML Comment Box dashboard, enable approval before publication and
 manage pending messages there. Creating an account or installing the embed
 does not enable that setting automatically. The embed retains the supplied
 widget options; configure posting requirements and spam controls in the service.
+
+## Cell Duel
+
+Open `/projects/cell-duel/` or choose **Cell Duel** on the homepage. Place 12 blue
+cells around the visible red formation, then press **Start**. Blue circles and
+red squares follow competitive Game-of-Life rules: two or three neighbors keep
+a cell alive; exactly three neighbors create a cell of their majority color.
+Updates are simultaneous, survivors retain their color, and edges do not wrap.
+The larger population after 40 generations wins. Equal populations or total
+extinction produce a draw.
+
+Use **Pause**, **Step**, and **Speed** to inspect the simulation. **Retry** restores
+your starting placement for editing; **New formation** creates a new opponent.
+The game pauses when its tab is hidden. The board supports arrow-key navigation
+and Enter/Space placement. All gameplay is local, with no saved progress.
+
+Opponents contain 12 cells in the central 8 × 8 area of a 12 × 12 board. Candidates
+must change in their first generation and retain 6–24 red cells after eight
+isolated generations. After 200 rejected candidates, generation uses a tested
+fallback. Difficulty varies; these checks do not guarantee every board is winnable.
+
+The pure rules and state live in `src/lib/cell-duel/game.ts`; DOM controls and
+scheduling live in `src/lib/cell-duel/editor.ts`. `npm test` includes rule,
+generator, lifecycle, and outcome tests. After building, run
+`npm run test:browser:cell-duel` for gameplay, keyboard, responsive, and
+accessibility checks. `npm run test:browser` runs both project browser suites.
+Screenshots are saved under `.cache/cell-duel-browser/`.
