@@ -5,14 +5,13 @@ import { withBase } from '../lib/urls';
 const thread = new URL(withBase('guestbook/'), Astro.site).href;
 ---
 
-<BaseLayout title="Guestbook — Gabriel" description="Leave Gabriel a message and read notes from other visitors.">
+<BaseLayout title="Guestbook — Gabriel" description="Leave me a message and read notes from other visitors.">
   <header class="page-heading">
     <p class="eyebrow">Say hello</p>
     <h1>Guestbook<span class="accent">.</span></h1>
-    <p class="page-intro">A place to leave a note, share a thought, or say hello.</p>
+    <p class="page-intro">Leave a note, share a thought, or say hello.</p>
   </header>
   <section class="guestbook" aria-label="Visitor messages">
-    <p class="guestbook-note">Messages here are public. Please avoid sharing private information. Comments are hosted by HTML Comment Box.</p>
     <div id="HCB_comment_box" data-thread={thread} data-host={Astro.site?.hostname}>
       <p id="guestbook-status" role="status">Loading messages…</p>
     </div>
