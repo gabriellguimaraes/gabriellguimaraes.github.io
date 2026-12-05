@@ -185,3 +185,27 @@ They also run accessibility checks and capture desktop/mobile screenshots under
 `.cache/pixelator-browser/`. They start and stop their own local server and do not
 require third-party sample media. `npm test` includes the pure processing tests
 alongside the existing site publishing tests.
+
+## Visitor count
+
+GoatCounter tracks production visits using `https://gabrijel.goatcounter.com`.
+Its address is editable in `src/site.config.ts`. Tracking only loads on the
+configured production hostname, so development and local previews are excluded.
+
+In GoatCounter's site settings, enable **Allow adding visitor counts on your
+website** to display total page views in the footer. Totals may be cached for up
+to four hours. The counter stays hidden if public counts are disabled, the
+service is blocked, or the request fails. No dashboard credentials are embedded.
+
+## Guestbook
+
+`/guestbook/` embeds HTML Comment Box using the account's supplied public embed
+identifier. Messages are stored by that service, not in this repository. The
+widget loads only on the production hostname so local testing cannot post to
+the live guestbook. Its thread uses the canonical guestbook URL, ignoring query
+parameters and fragments.
+
+In your HTML Comment Box dashboard, enable approval before publication and
+manage pending messages there. Creating an account or installing the embed
+does not enable that setting automatically. The embed retains the supplied
+widget options; configure posting requirements and spam controls in the service.

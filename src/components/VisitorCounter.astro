@@ -1,0 +1,41 @@
+---
+import { analytics } from '../site.config';
+---
+
+{import.meta.env.PROD && (
+  <span
+    id="visitor-counter"
+    hidden
+    data-endpoint={analytics.goatCounterUrl}
+    data-host={Astro.site?.hostname}
+  ></span>
+)}
+
+<script>
+  const counter = document.querySelector<HTMLElement>('#visitor-counter');
+  if (counter && location.hostname === counter.dataset.host) {
+    const endpoint = counter.dataset.endpoint!;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+    script.dataset.goatcounter = `${endpoint}/count`;
+    document.head.append(script);
+
+    // Public totals must be enabled in GoatCounter's site settings.
+    // Never substitute a fabricated count when the service is unavailable.
+    fetch(`${endpoint}/counter/TOTAL.json`, {
+      credentials: 'omit',
+      signal: AbortSignal.timeout(8000),
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error('Counter unavailable');
+        return response.json();
+      })
+      .then((data) => {
+        if (typeof data.count !== 'string' || !data.count.trim()) return;
+        counter.textContent = `${data.count} page views`;
+        counter.hidden = false;
+      })
+      .catch(() => { /* Tracking and the rest of the page remain independent. */ });
+  }
+</script>

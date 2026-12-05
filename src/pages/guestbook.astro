@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/urls';
+
+const thread = new URL(withBase('guestbook/'), Astro.site).href;
+---
+
+<BaseLayout title="Guestbook — Gabriel" description="Leave Gabriel a message and read notes from other visitors.">
+  <header class="page-heading">
+    <p class="eyebrow">Say hello</p>
+    <h1>Guestbook<span class="accent">.</span></h1>
+    <p class="page-intro">A place to leave a note, share a thought, or say hello.</p>
+  </header>
+  <section class="guestbook" aria-label="Visitor messages">
+    <p class="guestbook-note">Messages here are public. Please avoid sharing private information. Comments are hosted by HTML Comment Box.</p>
+    <div id="HCB_comment_box" data-thread={thread} data-host={Astro.site?.hostname}>
+      <p id="guestbook-status" role="status">Loading messages…</p>
+    </div>
+    <noscript><p>Enable JavaScript to read and leave messages.</p></noscript>
+  </section>
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>('#HCB_comment_box')!;
+  const status = document.querySelector<HTMLElement>('#guestbook-status')!;
+  if (location.hostname !== box.dataset.host) {
+    status.textContent = 'The guestbook is available on the published website.';
+  } else {
+    Object.assign(window, { hcb_user: { PAGE: box.dataset.thread } });
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = 'https://www.htmlcommentbox.com/static/skins/bootstrap/twitter-bootstrap.css?v=0';
+    document.head.append(stylesheet);
+    const script = document.createElement('script');
+    script.id = 'hcb';
+    script.async = true;
+    const query = new URLSearchParams({
+      page: box.dataset.thread!,
+      mod: '$1$wq1rdBcg$SwFcs1h3jB2jxL0HexT/U.',
+      opts: '16798',
+      num: '10',
+      ts: '1796496379592',
+    });
+    script.src = `https://www.htmlcommentbox.com/jread?${query}`;
+    const failed = () => {
+      if (status.isConnected) status.textContent = 'Messages could not load. Please reload the page to try again, or check whether your browser blocks HTML Comment Box.';
+    };
+    script.addEventListener('error', failed);
+    const timeout = window.setTimeout(failed, 15000);
+    script.addEventListener('load', () => window.clearTimeout(timeout));
+    document.head.append(script);
+  }
+</script>
+
+<style>
+  .guestbook { padding-bottom: 4rem; max-width: 720px; }
+  .guestbook-note { margin-bottom: 2rem; color: var(--muted); font-size: 0.875rem; }
+  :global(#HCB_comment_box) { overflow-wrap: anywhere; font-family: inherit; }
+  .guestbook :global(#HCB_comment_box textarea), .guestbook :global(#HCB_comment_box input), .guestbook :global(#HCB_comment_box label) { max-width: 100%; font: inherit; box-sizing: border-box; }
+  :global(#HCB_comment_box textarea) { width: 100%; min-height: 140px; }
+  :global(#HCB_comment_box input[type="submit"]), :global(#HCB_comment_box button) { min-height: 44px; }
+  .guestbook :global(#HCB_comment_box input[type="submit"]) { background: var(--blue); color: white; border: 1px solid var(--blue); border-radius: 3px; }
+  .guestbook :global(#HCB_comment_box a) { color: var(--blue); }
+  :global(#HCB_comment_box :focus-visible) { outline: 2px solid var(--blue); outline-offset: 3px; }
+</style>

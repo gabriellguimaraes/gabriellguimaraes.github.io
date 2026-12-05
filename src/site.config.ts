@@ -9,6 +9,10 @@ export interface ContactLink {
   url: string;
 }
 
+export const analytics = {
+  goatCounterUrl: 'https://gabrijel.goatcounter.com',
+};
+
 // Add only the details and links you want to make public.
 export const profile = {
   name: 'Gabriel',

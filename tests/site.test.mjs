@@ -86,6 +86,7 @@ test('static publishing works with empty content, posts, and drafts', async (t) 
   await writeFile(path.join(fixture, 'src/site.config.ts'), `
 export const profile = { name: 'Gabriel', role: 'Physicist', description: 'Gabriel — Physicist.', bio: '', links: [] as {label: string; url: string}[] };
 export const projects: {title: string; description: string; url: string}[] = [];
+export const analytics = { goatCounterUrl: 'https://gabrijel.goatcounter.com' };
 `);
   const dist = path.join(fixture, 'dist');
 
@@ -93,6 +94,11 @@ export const projects: {title: string; description: string; url: string}[] = [];
     await build(fixture);
     const home = load(await readFile(path.join(dist, 'index.html'), 'utf8'));
     assert.match(home('body').text(), /No projects to share yet/);
+    assert.equal(home('#visitor-counter').attr('data-endpoint'), 'https://gabrijel.goatcounter.com');
+    assert.equal(home('#visitor-counter').attr('data-host'), new URL(origin).hostname);
+    const guestbook = load(await readFile(path.join(dist, 'guestbook/index.html'), 'utf8'));
+    assert.equal(guestbook('#HCB_comment_box').attr('data-thread'), origin + base + 'guestbook/');
+    assert.equal(guestbook('nav a[aria-current="page"]').text(), 'Guestbook');
     const blog = load(await readFile(path.join(dist, 'blog/index.html'), 'utf8'));
     assert.match(blog('body').text(), /No posts yet/);
     const rss = load(await readFile(path.join(dist, 'rss.xml'), 'utf8'), { xml: true });
