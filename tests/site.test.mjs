@@ -93,9 +93,16 @@ export const analytics = { goatCounterUrl: 'https://gabrijel.goatcounter.com' };
   await t.test('empty collections render and links resolve under the base path', async () => {
     await build(fixture);
     const home = load(await readFile(path.join(dist, 'index.html'), 'utf8'));
-    assert.match(home('body').text(), /No projects to share yet/);
-    assert.equal(home('#visitor-counter').attr('data-endpoint'), 'https://gabrijel.goatcounter.com');
-    assert.equal(home('#visitor-counter').attr('data-host'), new URL(origin).hostname);
+    assert.match(home('title').text(), /Curriculum vitae/);
+    assert.match(home('.draft-label').text(), /Placeholder content/);
+    assert.equal(home('meta[name="robots"]').attr('content'), 'noindex, nofollow');
+    assert.equal(home('a[download]').length, 0, 'do not link to a missing CV file');
+    assert.equal(home('a[href^="mailto:"]').length, 0, 'do not invent an email address');
+    assert.ok(home('a[href="https://gabrjjel.github.io/"]').length > 0);
+    assert.equal(home('#visitor-counter').length, 0, 'keep personal-site analytics off the CV');
+    for (const id of ['overview', 'research', 'projects', 'experience', 'education', 'publications', 'skills', 'contact']) {
+      assert.equal(home(`main #${id}`).length, 1);
+    }
     const guestbook = load(await readFile(path.join(dist, 'guestbook/index.html'), 'utf8'));
     assert.equal(guestbook('#HCB_comment_box').attr('data-thread'), origin + base + 'guestbook/');
     assert.equal(guestbook('nav a[aria-current="page"]').text(), 'Guestbook');
@@ -122,7 +129,7 @@ export const analytics = { goatCounterUrl: 'https://gabrijel.goatcounter.com' };
     }
     await build(fixture);
     const expected = ['Newest post', 'Newer post', 'Middle post', 'Oldest post'];
-    for (const [file, titles] of [['index.html', expected.slice(0, 3)], ['blog/index.html', expected]]) {
+    for (const [file, titles] of [['index.html', []], ['blog/index.html', expected]]) {
       const $ = load(await readFile(path.join(dist, file), 'utf8'));
       assert.deepEqual($('.post-list h3').toArray().map((el) => $(el).text().replace('↗', '')), titles);
     }

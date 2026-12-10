@@ -1,4 +1,34 @@
-# Gabriel's personal website
+# Gabriel's professional website
+
+The homepage is a CV draft for academic and industry audiences. It uses
+clearly marked placeholders, responsive section navigation, and a print layout.
+The personal website is live at **https://gabrjjel.github.io/**.
+
+## Edit the CV draft
+
+All CV content is in `src/cv.config.ts`: introduction, affiliation, research
+focus, selected work, experience, education, publications, skills, and contact
+links. Replace bracketed text with verified details. Keep `draft: true` while
+working: it shows a draft label and sets `noindex, nofollow` on the homepage.
+This is an indexing hint, not access control; do not publish private material.
+
+Add a PDF under `public/` and set `pdf` to its relative filename (e.g. `cv.pdf`)
+to show Download CV. Set `email` to enable the contact link. Empty PDF and email
+fields display honest placeholder text instead of broken links. Print this page
+opens the browser's print dialog; no generated PDF is presented as a finished CV.
+
+The new homepage uses `src/layouts/CvLayout.astro` and `src/styles/cv.css`.
+It does not load the personal site's analytics or guestbook. The existing blog,
+guestbook, and project routes remain available during the transition, with their
+source and prior local edits preserved. Their browser tests open the project
+routes directly because the CV homepage no longer lists the personal apps.
+
+Run `npm run dev` and open `http://localhost:4321/` to review the draft. Before
+finalizing the CV, replace placeholders, add the CV PDF/contact details, set `draft: false`,
+and decide which legacy routes should redirect to the personal site. Nothing
+in this draft requires changing the personal website.
+
+## Existing site and publishing reference
 
 A minimal Astro blog and portfolio for **Gabriel — Physicist**, featuring Pixelator,
 a browser-based image and video editor. Contact links and published posts start empty.
@@ -128,8 +158,8 @@ npm run preview
 ```
 
 Tests use disposable copies under `.cache/`, leaving your real content and `dist/`
-untouched. They verify empty collections, newest-first sorting, the three-post
-homepage limit, draft exclusion (including direct routes), nested post URLs,
+untouched. They verify empty collections, newest-first blog sorting,
+CV draft structure, draft exclusion (including direct routes), nested post URLs,
 Markdown rendering, canonical URLs, RSS, and internal links/assets/anchors.
 
 For visual checks, inspect the homepage, blog index, a published post, and
@@ -143,7 +173,7 @@ Site colors and layout are in `src/styles/global.css`.
 
 ## Pixelator
 
-Open `/projects/pixelator/` (or choose Pixelator on the homepage).
+Open the retained legacy route `/projects/pixelator/`.
 Drop one image or short video into the editor, or use **Choose file**. Adjust pixel
 size, palette size, grain, and dithering; compare with **Show original**, then download.
 All files and processing stay in the browser. Nothing is uploaded or stored by the site.
@@ -212,7 +242,7 @@ widget options; configure posting requirements and spam controls in the service.
 
 ## Cell Duel
 
-Open `/projects/cell-duel/` or choose **Cell Duel** on the homepage. Place 12 blue
+Open the retained legacy route `/projects/cell-duel/`. Place 12 blue
 cells around the visible red formation, then press **Start**. Blue circles and
 red squares follow competitive Game-of-Life rules: two or three neighbors keep
 a cell alive; exactly three neighbors create a cell of their majority color.

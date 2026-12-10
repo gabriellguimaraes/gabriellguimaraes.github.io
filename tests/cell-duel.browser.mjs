@@ -33,8 +33,7 @@ test('Cell Duel browser behavior, accessibility, and responsive layouts', async 
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.addInitScript(()=>{let seed=19;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);});
   const origin=`http://127.0.0.1:${server.address().port}`;
-  await page.goto(origin+base);
-  await page.getByRole('link',{name:'Cell Duel',exact:false}).click();
+  await page.goto(origin+base+'projects/cell-duel/');
   assert.equal(new URL(page.url()).pathname,base+'projects/cell-duel/');
   await page.waitForSelector('[data-duel]:not([hidden])');
   await page.clock.install();

@@ -1,0 +1,65 @@
+---
+import { cv } from '../cv.config';
+import { withBase, linkUrl } from '../lib/urls';
+import '../styles/cv.css';
+const title = `${cv.name} — Curriculum vitae`;
+const description = `${cv.name}, ${cv.role.toLowerCase()}. Research, selected work, experience, and education.`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const sections = [
+  ['overview', 'Overview'], ['research', 'Research focus'], ['projects', 'Selected work'],
+  ['experience', 'Experience'], ['education', 'Education'], ['publications', 'Publications'],
+  ['skills', 'Skills'], ['contact', 'Contact'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    {cv.draft && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="cv-shell">
+      <header class="masthead">
+        <a class="wordmark" href={withBase()}>{cv.name}<span>Curriculum vitae</span></a>
+        <a href={cv.personalSite}>Personal website</a>
+      </header>
+      <div class="cv-grid">
+        <aside class="sidebar" aria-label="Profile and navigation">
+          <div class="sidebar-inner">
+            <p class="sidebar-role">{cv.role}</p>
+            <p class="sidebar-detail">{cv.affiliation}</p>
+            <p class="sidebar-detail location">{cv.location}</p>
+            <nav aria-label="CV sections">
+              {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+            </nav>
+            <div class="cv-actions">
+              {cv.pdf ? <a class="button" href={linkUrl(cv.pdf)} download>Download CV</a> : <p class="document-note">CV PDF coming soon</p>}
+              <button type="button" class="print-button" hidden data-print-cv>Print this page</button>
+            </div>
+          </div>
+        </aside>
+        <main id="main" tabindex="-1"><slot /></main>
+      </div>
+      <footer class="footer"><p>{cv.name} <span>/</span> {cv.role}</p><a href="#overview">Back to top</a></footer>
+    </div>
+    <script>
+      const printButton = document.querySelector<HTMLButtonElement>('[data-print-cv]');
+      if (printButton) {
+        printButton.hidden = false;
+        printButton.addEventListener('click', () => window.print());
+      }
+    </script>
+  </body>
+</html>

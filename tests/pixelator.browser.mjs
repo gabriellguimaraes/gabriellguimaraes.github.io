@@ -68,10 +68,8 @@ test('Pixelator browser flows', { timeout: 180000 }, async (t) => {
   await writeFile(path.join(artifacts, 'sample.png'), image);
   const input = page.locator('#pixelator-file');
 
-  await t.test('home link, empty editor, and responsive accessibility', async () => {
-    await page.goto(origin + base);
-    assert.equal(await page.getByRole('link', { name: /Pixelator/ }).getAttribute('href'), base + 'projects/pixelator/');
-    await page.getByRole('link', { name: /Pixelator/ }).click();
+  await t.test('direct editor route, empty editor, and responsive accessibility', async () => {
+    await page.goto(url);
     assert.equal(page.url(), url);
     if (base === '/') {
       for (const suffix of ['', 'blog/', 'projects/pixelator/']) {
