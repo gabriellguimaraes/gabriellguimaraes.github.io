@@ -7,6 +7,7 @@ import { promisify } from 'node:util';
 import test from 'node:test';
 import { load } from 'cheerio';
 import config from '../astro.config.mjs';
+import { cv } from '../src/cv.config.ts';
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -83,6 +84,8 @@ test('static publishing works with empty content, posts, and drafts', async (t) 
   await rm(content, { recursive: true, force: true });
   await mkdir(content, { recursive: true });
   // Keep these tests independent of the owner's future content edits.
+  await writeFile(path.join(fixture, 'src/cv.config.ts'),
+    `export const cv = ${JSON.stringify({ ...cv, draft: true, pdf: '', email: '' })};\n`);
   await writeFile(path.join(fixture, 'src/site.config.ts'), `
 export const profile = { name: 'Gabriel', role: 'Physicist', description: 'Gabriel — Physicist.', bio: '', links: [] as {label: string; url: string}[] };
 export const projects: {title: string; description: string; url: string}[] = [];
