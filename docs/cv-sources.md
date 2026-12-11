@@ -26,3 +26,7 @@ to Lattes because no specific slides or proceedings URL was provided there.
 The CV PDF and technical-tool list remain unfinished. Keep `draft: true` until
 the remaining placeholders are resolved. No personal street address, telephone
 number, or unrelated biographical data has been copied into the website.
+
+On 11 December 2026, the owner requested a link to the
+[IFUSP Heavy-Ion Physics Group](https://group.luzum.org/) in both the PhD and
+master’s entries. The linked website supplies the group’s public name.

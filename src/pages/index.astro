@@ -38,7 +38,7 @@ import { linkUrl } from '../lib/urls';
   <section class="cv-section" id="education" aria-labelledby="education-heading">
     <div class="section-header"><h2 id="education-heading">Education</h2></div>
     <ol class="timeline">{cv.education.map((entry) => (
-      <li><p class="period">{entry.period}</p><div><h3>{entry.title}</h3><p class="organization">{entry.organization}</p><p class="entry-description">{entry.details}</p></div></li>
+      <li><p class="period">{entry.period}</p><div><h3>{entry.title}</h3><p class="organization">{entry.organization}</p>{entry.group && <p class="entry-context"><a href={linkUrl(entry.group.url)}>{entry.group.label}</a></p>}<p class="entry-description">{entry.details}</p></div></li>
     ))}</ol>
   </section>
   <section class="cv-section" id="publications" aria-labelledby="publications-heading">

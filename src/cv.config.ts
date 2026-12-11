@@ -1,6 +1,8 @@
 // Verified against public INSPIRE, ORCID and Lattes records on 2026-12-10.
 // Master’s completion confirmed by the owner on 2026-12-11.
 // See docs/cv-sources.md. Bracketed details still need confirmation.
+const researchGroup = { label: 'IFUSP Heavy-Ion Physics Group', url: 'https://group.luzum.org/' };
+
 export const cv = {
   draft: true,
   name: 'Gabriel Alves de Lima Guimarães',
@@ -54,12 +56,14 @@ export const cv = {
       period: '2026–present',
       title: 'PhD in Physics — in progress',
       organization: 'Universidade de São Paulo',
+      group: researchGroup,
       details: 'Research in ultrarelativistic heavy-ion collisions and Bayesian inference.',
     },
     {
       period: '2024–September 2026',
       title: 'Master’s degree in Physics',
       organization: 'Universidade de São Paulo',
+      group: researchGroup,
       details: 'Research in ultrarelativistic heavy-ion collisions, supervised by Matthew William Luzum. CAPES scholarship.',
     },
     {
