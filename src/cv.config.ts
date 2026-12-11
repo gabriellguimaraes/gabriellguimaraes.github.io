@@ -1,4 +1,5 @@
 // Verified against public INSPIRE, ORCID and Lattes records on 2026-12-10.
+// Master’s completion confirmed by the owner on 2026-12-11.
 // See docs/cv-sources.md. Bracketed details still need confirmation.
 export const cv = {
   draft: true,
@@ -56,10 +57,10 @@ export const cv = {
       details: 'Research in ultrarelativistic heavy-ion collisions and Bayesian inference.',
     },
     {
-      period: 'From 2024',
-      title: 'Master’s studies in Physics',
+      period: '2024–September 2026',
+      title: 'Master’s degree in Physics',
       organization: 'Universidade de São Paulo',
-      details: 'Research in ultrarelativistic heavy-ion collisions, supervised by Matthew William Luzum. CAPES scholarship. [Completion date to confirm.]',
+      details: 'Research in ultrarelativistic heavy-ion collisions, supervised by Matthew William Luzum. CAPES scholarship.',
     },
     {
       period: '2021–2024',

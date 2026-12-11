@@ -12,10 +12,11 @@ dates, individual project responsibilities, or journal acceptance from them.
 | [arXiv:2608.28786](https://arxiv.org/abs/2608.28786) ([INSPIRE record](https://inspirehep.net/literature/3197830)) | Exact preprint title, authors and year; a paraphrased description of Gaussian-process functional priors, Karhunen–Loève expansions, and physical constraints |
 
 The current role follows the newer INSPIRE and ORCID records. Lattes was last
-updated on 25 August 2026 and still describes the master's as ongoing. Its
-completion date has not been verified, so the site says “Master’s studies,” uses
-“From 2024,” and retains a completion-date placeholder. The teaching appointment
-is listed as current in Lattes; an end date has not been independently confirmed.
+updated on 25 August 2026 and still describes the master's as ongoing. On
+11 December 2026, the owner confirmed completion in September 2026. The CV
+therefore lists a completed master’s degree in Physics, dated 2024–September
+2026. The teaching appointment is listed as current in Lattes; an end date has
+not been independently confirmed.
 
 The paper is labelled as a preprint, not as an accepted journal article. Its
 selected-work description refers to co-authored research and does not claim a
